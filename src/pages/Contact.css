@@ -1,0 +1,1021 @@
+/* =========================================
+   CONTACT PAGE
+========================================= */
+
+.contact-page {
+  --gold: #c58b48;
+  --amber: #e9a45b;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100svh;
+  padding: 145px 20px 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #e9dfd2;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 55%,
+      rgba(111, 62, 29, 0.13),
+      transparent 48%
+    ),
+    linear-gradient(145deg, #100b07, #080705 55%, #100a06);
+
+  overflow-x: clip;
+  font-family: 'Estedad', 'Dana', 'Tahoma', sans-serif;
+}
+
+.contact-atmosphere {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 10% 20%,
+      rgba(191, 113, 49, 0.09),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 90% 75%,
+      rgba(184, 103, 40, 0.07),
+      transparent 35%
+    );
+}
+
+.contact-content {
+  width: min(850px, 100%);
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.contact-hero {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.contact-hero h1 {
+  margin: 0;
+  font-family: 'Estedad', 'Dana', 'Tahoma', sans-serif;
+  font-size: clamp(43px, 7vw, 76px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  color: #e9dfd2;
+}
+
+.contact-hero h1 span {
+  color: var(--amber);
+  text-shadow: 0 0 30px rgba(218, 137, 61, 0.22);
+}
+
+
+/* =========================================
+   CONTACT GRID
+========================================= */
+
+.contact-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 42px;
+}
+
+
+/* =========================================
+   UIVERSE BLOOM BUTTON
+========================================= */
+
+.contact-card {
+  --contact-color-dark: #075567;
+  --contact-color-light: #55d5e9;
+  --contact-glow: rgba(85, 213, 233, 0.55);
+
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex: 0 0 132px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.contact-bloom-container {
+  position: relative;
+  width: 110px;
+  height: 110px;
+
+  display: grid;
+  place-items: center;
+
+  transition: transform 0.35s ease;
+}
+
+/* Rotated outer ring */
+
+.contact-button-main {
+  width: 110px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  border-right: 5px solid rgba(255, 255, 255, 0.92);
+  border-left: 5px solid rgba(128, 128, 128, 0.15);
+
+  transform: rotate(-45deg);
+
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.4s ease;
+}
+
+/* Inner circular body */
+
+.contact-button-inner {
+  width: 60px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+
+  box-shadow:
+    rgba(0, 0, 0, 0.38) -10px 5px 15px 0;
+
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.4s ease;
+}
+
+.contact-button-back,
+.contact-button-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.contact-button-back {
+  background: linear-gradient(
+    60deg,
+    var(--contact-color-dark) 0%,
+    var(--contact-color-light) 100%
+  );
+}
+
+.contact-button-front {
+  inset: 5px;
+
+  display: grid;
+  place-items: center;
+
+  background: linear-gradient(
+    60deg,
+    var(--contact-color-dark) 0%,
+    var(--contact-color-light) 100%
+  );
+}
+
+/* Icon */
+
+.contact-button-front svg {
+  width: 29px;
+  height: 29px;
+
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  opacity: 0.72;
+
+  transform: rotate(45deg);
+
+  transition:
+    opacity 0.25s ease,
+    filter 0.25s ease,
+    transform 0.35s ease;
+}
+
+.contact-button-front .icon-fill {
+  fill: #fff;
+  stroke: none;
+}
+
+/* Glass reflection layer */
+
+.contact-button-glass {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+
+  transform: translateY(-50%);
+  transform-origin: bottom center;
+
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.contact-button-glass-back,
+.contact-button-glass-front {
+  display: none;
+}
+
+/* Bloom lights */
+
+.contact-bloom {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+
+  background: white;
+  pointer-events: none;
+  opacity: 0.65;
+
+  transition:
+    opacity 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.contact-bloom-one {
+  top: 10px;
+  right: 20px;
+
+  box-shadow:
+    var(--contact-glow) 0 0 10px 10px,
+    var(--contact-glow) 0 0 20px 20px;
+}
+
+.contact-bloom-two {
+  bottom: 10px;
+  left: 20px;
+
+  box-shadow:
+    var(--contact-glow) 0 0 10px 10px,
+    var(--contact-glow) 0 0 30px 20px;
+}
+
+
+/* =========================================
+   INSTAGRAM COLORS
+========================================= */
+
+.contact-card-instagram {
+  --contact-color-dark: #8d2457;
+  --contact-color-light: #ff8a55;
+  --contact-glow: rgba(255, 103, 119, 0.65);
+}
+
+
+/* =========================================
+   TELEGRAM COLORS
+========================================= */
+
+.contact-card-telegram {
+  --contact-color-dark: #075567;
+  --contact-color-light: #55c9ef;
+  --contact-glow: rgba(85, 201, 239, 0.65);
+}
+
+
+/* =========================================
+   PHONE COLORS
+========================================= */
+
+.contact-card-phone {
+  --contact-color-dark: #126044;
+  --contact-color-light: #68e4a0;
+  --contact-glow: rgba(104, 228, 160, 0.65);
+}
+
+
+/* =========================================
+   HOVER INTERACTION
+========================================= */
+
+.contact-card:hover .contact-bloom-container {
+  transform: scale(1.1);
+}
+
+.contact-card:hover .contact-button-main {
+  transform: rotate(-45deg) scale(1.02);
+}
+
+.contact-card:hover .contact-button-glass {
+  transform: translateY(-40%);
+}
+
+.contact-card:hover .contact-button-front svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.9));
+}
+
+.contact-card:hover .contact-bloom {
+  opacity: 1;
+}
+
+.contact-card:hover .contact-button-inner {
+  box-shadow:
+    rgba(0, 0, 0, 0.28) -7px 4px 13px 0;
+}
+
+.contact-card:active .contact-bloom-container {
+  transform: scale(0.88);
+}
+
+.contact-card:active .contact-button-inner {
+  transform: scale(1.13);
+}
+
+.contact-card:focus-visible .contact-bloom-container {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 9px;
+  border-radius: 50%;
+}
+
+
+/* =========================================
+   FOLLOW PANEL
+========================================= */
+
+.contact-follow-card {
+  width: min(510px, 100%);
+  min-height: 76px;
+  margin: 48px auto 0;
+  padding: 18px 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  border: 1px solid rgba(222, 174, 119, 0.19);
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255, 231, 194, 0.075),
+      rgba(115, 70, 38, 0.035),
+      rgba(0, 0, 0, 0.2)
+    );
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 232, 200, 0.1),
+    0 12px 35px rgba(0, 0, 0, 0.18);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.contact-follow-card p {
+  margin: 0;
+  color: #d9c3a8;
+  font-family: 'Estedad', 'Dana', 'Tahoma', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.contact-follow-line {
+  width: 34px;
+  height: 1px;
+  flex-shrink: 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(197, 139, 72, 0.65)
+  );
+}
+
+.contact-follow-line:last-child {
+  transform: rotate(180deg);
+}
+
+
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
+.contact-overlay {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(5, 4, 3, 0.48);
+
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+
+  animation: overlayEnter 0.25s ease both;
+}
+
+
+/* =========================================
+   CONTACT MODAL
+========================================= */
+
+.contact-modal {
+  position: relative;
+  width: min(340px, 100%);
+  padding: 35px 25px 27px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 21px;
+
+  border: 1px solid rgba(231, 173, 108, 0.3);
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(53, 36, 23, 0.97),
+      rgba(13, 10, 8, 0.98)
+    );
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 232, 200, 0.13),
+    0 25px 90px rgba(0, 0, 0, 0.6);
+
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  animation: modalEnter 0.3s ease both;
+}
+
+.contact-modal-close {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+
+  width: 31px;
+  height: 31px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.04);
+  color: #c8b49d;
+
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.contact-modal-icon {
+  width: 58px;
+  height: 58px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid currentColor;
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.contact-modal-icon svg {
+  width: 29px;
+  height: 29px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-modal-icon .icon-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.contact-modal-instagram .contact-modal-icon {
+  color: #ed7890;
+}
+
+.contact-modal-telegram .contact-modal-icon {
+  color: #39a9f5;
+}
+
+.contact-modal-phone .contact-modal-icon {
+  color: #68d99a;
+}
+
+.contact-modal-value {
+  width: 100%;
+  padding: 13px 10px;
+
+  border: 1px solid rgba(192, 139, 82, 0.2);
+  border-radius: 10px;
+
+  background: rgba(0, 0, 0, 0.22);
+  color: #e2c29b;
+
+  text-align: center;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.contact-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.contact-modal-button {
+  width: 43px;
+  height: 43px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(197, 139, 72, 0.3);
+  border-radius: 13px;
+
+  background: rgba(197, 139, 72, 0.08);
+  color: #e9bc83;
+
+  cursor: pointer;
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.contact-modal-button:hover {
+  background: rgba(197, 139, 72, 0.2);
+  transform: translateY(-2px);
+}
+
+.contact-modal-button svg {
+  width: 19px;
+  height: 19px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes overlayEnter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 700px) {
+  .contact-page {
+    padding: 125px 18px 55px;
+  }
+
+  .contact-hero {
+    margin-bottom: 52px;
+  }
+
+  .contact-grid {
+    gap: 24px;
+  }
+
+  .contact-card {
+    width: 112px;
+    height: 112px;
+    flex-basis: 112px;
+  }
+
+  .contact-bloom-container,
+  .contact-button-main {
+    width: 96px;
+    height: 96px;
+  }
+
+  .contact-button-inner {
+    width: 54px;
+  }
+
+  .contact-button-front svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .contact-follow-card {
+    margin-top: 40px;
+    min-height: 68px;
+    padding: 15px 12px;
+    gap: 11px;
+  }
+
+  .contact-follow-card p {
+    font-size: 12px;
+  }
+
+  .contact-follow-line {
+    width: 20px;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .contact-grid {
+    gap: 14px;
+  }
+
+  .contact-card {
+    width: 94px;
+    height: 94px;
+    flex-basis: 94px;
+  }
+
+  .contact-bloom-container,
+  .contact-button-main {
+    width: 84px;
+    height: 84px;
+  }
+
+  .contact-button-inner {
+    width: 49px;
+  }
+
+  .contact-button-front svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .contact-follow-card p {
+    font-size: 11px;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-bloom-container,
+  .contact-button-main,
+  .contact-button-inner,
+  .contact-button-glass,
+  .contact-button-front svg,
+  .contact-bloom,
+  .contact-modal,
+  .contact-overlay {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* =========================================
+   PREMIUM GLASS CONTACT MODAL
+========================================= */
+
+.contact-overlay {
+  background: rgba(5, 4, 3, 0.58);
+  backdrop-filter: blur(17px) saturate(125%);
+  -webkit-backdrop-filter: blur(17px) saturate(125%);
+}
+
+.contact-modal {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: min(370px, 100%);
+  padding: 43px 30px 30px;
+  gap: 25px;
+
+  border: 1px solid rgba(255, 226, 190, 0.16);
+  border-radius: 27px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(218, 151, 87, 0.15),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(43, 34, 27, 0.84),
+      rgba(13, 11, 9, 0.91)
+    );
+
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.55),
+    0 8px 30px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  animation: glassModalEnter 0.48s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+/* Subtle light reflection */
+
+.contact-modal::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 226, 190, 0.48),
+    transparent
+  );
+}
+
+/* Ambient glow */
+
+.contact-modal::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+
+  width: 190px;
+  height: 190px;
+  top: -110px;
+  right: -80px;
+
+  border-radius: 50%;
+  background: rgba(210, 145, 83, 0.13);
+  filter: blur(55px);
+  pointer-events: none;
+}
+
+/* Close button */
+
+.contact-modal-close {
+  top: 14px;
+  left: 14px;
+
+  width: 33px;
+  height: 33px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.055);
+  color: rgba(255, 239, 220, 0.75);
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.contact-modal-close:hover {
+  background: rgba(255, 255, 255, 0.13);
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+/* Icon holder */
+
+.contact-modal-icon {
+  position: relative;
+
+  width: 76px;
+  height: 76px;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 23px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.contact-modal-icon svg {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+/* Different icon colors */
+
+.contact-modal-instagram .contact-modal-icon {
+  color: #ff8296;
+  box-shadow:
+    0 0 35px rgba(255, 103, 119, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.contact-modal-telegram .contact-modal-icon {
+  color: #61caff;
+  box-shadow:
+    0 0 35px rgba(85, 201, 239, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.contact-modal-phone .contact-modal-icon {
+  color: #79e5a9;
+  box-shadow:
+    0 0 35px rgba(104, 228, 160, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Contact value */
+
+.contact-modal-value {
+  position: relative;
+
+  padding: 16px 13px;
+
+  border: 1px solid rgba(255, 226, 190, 0.12);
+  border-radius: 14px;
+
+  background: rgba(0, 0, 0, 0.22);
+  color: #f0d7b8;
+
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+/* Action buttons */
+
+.contact-modal-actions {
+  gap: 14px;
+}
+
+.contact-modal-button {
+  width: 49px;
+  height: 49px;
+
+  border: 1px solid rgba(255, 222, 186, 0.17);
+  border-radius: 15px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.105),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  color: #f0c99b;
+
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  transition:
+    transform 0.28s cubic-bezier(.2, .8, .2, 1),
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.contact-modal-button:hover {
+  transform: translateY(-4px);
+
+  background: rgba(197, 139, 72, 0.17);
+  border-color: rgba(255, 222, 186, 0.35);
+
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.25),
+    0 0 22px rgba(197, 139, 72, 0.09);
+}
+
+.contact-modal-button:active {
+  transform: translateY(-1px) scale(0.95);
+}
+
+.contact-modal-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+
+/* =========================================
+   MODAL ENTRANCE
+========================================= */
+
+@keyframes glassModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.94);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .contact-modal {
+    width: min(350px, 100%);
+    padding: 40px 23px 26px;
+    border-radius: 24px;
+  }
+
+  .contact-modal-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-modal {
+    animation: none !important;
+  }
+}

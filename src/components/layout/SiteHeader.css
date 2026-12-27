@@ -1,0 +1,98 @@
+/* =========================================
+   SITE HEADER — Persian navigation
+   Shared layout for all pages
+========================================= */
+
+.site-header {
+  display: flex;
+  flex-direction: row;
+  direction: ltr;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo — always on the left */
+.site-header .wordmark {
+  flex: 0 0 auto;
+  margin-right: 0;
+  white-space: nowrap;
+}
+
+/* Navigation — always on the right */
+.site-header .main-nav {
+  display: flex !important;
+  position: static !important;
+  flex: 0 0 auto;
+  flex-direction: row;
+  direction: rtl;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(14px, 2.5vw, 30px);
+  width: auto;
+  min-width: 0;
+  margin-left: auto;
+  margin-right: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Persian menu text */
+.site-header .main-nav a {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-persian);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* Header description */
+.site-header .header-index {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-persian);
+  letter-spacing: 0;
+}
+
+/* =========================================
+   HOME PAGE — override its special nav rules
+========================================= */
+
+.home-hero > .site-header .main-nav {
+  display: flex !important;
+  position: static !important;
+  flex-direction: row;
+  direction: rtl;
+  justify-content: flex-start !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+  .site-header .header-index {
+    display: none !important;
+  }
+
+  .site-header .main-nav {
+    flex: 0 1 auto;
+    justify-content: flex-start !important;
+    gap: clamp(7px, 2vw, 13px);
+    margin-left: auto !important;
+  }
+
+  .site-header .main-nav a {
+    font-size: clamp(8px, 2vw, 10px);
+    white-space: nowrap;
+  }
+
+  .home-hero > .site-header .main-nav {
+    flex: 1 1 auto;
+    justify-content: flex-start !important;
+    margin-left: auto !important;
+  }
+}
