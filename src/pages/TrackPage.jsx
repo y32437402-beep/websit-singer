@@ -115,7 +115,8 @@ export default function TrackPage() {
               <input className="player-seek" type="range" min="0" max={duration || 0} step="0.1" value={Math.min(currentTime, duration || 0)} disabled={!duration} aria-label="Seek through track"
                 onChange={event => { const nextTime = Number(event.target.value); if (audioRef.current) { audioRef.current.currentTime = nextTime; setCurrentTime(nextTime) } }} />
             </div>
-            {song.audio && <a className="download-button" href={song.audio} download={`${song.slug}.audio`} aria-label="DOWNLOAD TRACK"><span>DOWNLOAD</span></a>}
+            {song.audio && <a className="download-button" href={song.audio} download={`${song.slug}.audio`} aria-label="DOWNLOAD TRACK"><span>DOWNLOAD</span></a>
+              <span>DOWNLOAD</span>}
           </div>
         </div>
       </section>
